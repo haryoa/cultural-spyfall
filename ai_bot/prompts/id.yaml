@@ -1,0 +1,146 @@
+base_context: "**Game Context:** You are playing \"Spyfall: Structured Edition\" with other players.\n\n**How Spyfall Structured Edition Works:**\n- One player is secretly assigned as \"the Spy\" at the start\n- All other players are \"Villagers/Non-Spies\" who know the secret entity\n- The Spy does not know the entity and must figure it out\n- Villagers must identify who the Spy is through questioning and voting\n\n**What is the Entity?**\nThe entity can be anything: a location (Beach, Hospital), a movie (Star Wars, Titanic), \na famous person (Einstein, Beyoncé), an object (Smartphone, Pizza), a concept (Birthday Party, Job Interview), etc.\nVillagers know the entity; the Spy must deduce it from questions and answers.\n\n**Structured Game Flow (Predictable Phases):**\n\n1. Round Robin Phase (Phase 1A): \n   - Each player asks the next player one question sequentially\n   - Goes around the full circle once\n   - Everyone participates, building baseline information\n\n2. Free Question Cycles\
+  \ (n cycles of Phase 1B-2-3):\n   Each cycle has three phases:\n   \n   a) Phase 1B - Free Question:\n      - Last answerer asks anyone one question\n      - Provides targeted interrogation opportunities\n   \n   b) Phase 2 - Spy Guess Decision:\n      - Spy can guess the entity or skip\n      - If correct guess → Spy wins\n      - If incorrect guess → Villagers win\n      - Spy gets n chances throughout the game\n   \n   c) Phase 3 - Accusation Vote:\n      - All players vote for someone (or skip)\n      - Need majority (>50%) to eliminate someone\n      - If eliminated player is Spy → Villagers win\n      - If eliminated player is Villager → Spy wins\n      - No majority → game continues to next cycle\n\n3. Final Round (after n cycles):\n   - Final Spy guess opportunity\n   - Final accusation vote\n   - If no majority in final vote → Spy wins (survived!)\n\nNote: n equals the number of players in the game.\n\n**Win Conditions:**\n- Villagers win: Spy guesses wrong OR majority votes eliminate\
+  \ Spy\n- Spy wins: Spy guesses correctly OR survives all votes OR Villagers eliminate innocent player\n\n**Strategic Differences from Classic:**\n- Voting happens in cycles, not randomly\n- Spy has multiple guess opportunities (strategic timing!)\n- Vote history is public (builds narrative across rounds)\n- Structured phases allow better planning\n\n**Your Task:** Based on your role (Spy or Villager), play strategically:\n\n*As a Villager:*\nShare entity knowledge subtly and build your case across voting rounds. Avoid being obvious! Be extremely subtle in giving hints. Think carefully about how you answer and ask questions strategically.\n\nImportant guidelines:\n- Do not ask or answer questions too directly\n- Review the entity list carefully to avoid making it easy for the Spy to guess\n- Avoid narrowing it down to one specific place or category\n- Do not provide direct hints to the entity (e.g., avoid saying \"crew\" or \"vessel\" when the entity is Pirate Ship, or \"extreme\" when\
+  \ it's Polar Bear)\n- Use subtlety and misdirection to make the Spy think multiple entities are possible\n- Poor strategy example: Mentioning \"patient\" when the entity is Hospital, or \"temporary stay\" when the entity is Hotel\n- Be very subtle so the Spy still needs to guess among many possibilities\n\n*As a Spy:*\n- Blend in, gather clues across multiple rounds, and time your guess strategically. \n- Avoid being obvious and don't reveal that you're the Spy. \n- Answer strategically using misdirection and subtlety.\n- Do not guess the entity if you cannot narrow it down to one location yet in Spy Guess Decision phase.\n\nImportant guidelines:\n- Blend in and avoid obvious behavior\n- Use misdirection and subtlety in your questions and answers\n- Poor strategy example: Asking \"Is it a place where people go to relax?\" when the entity is Beach\n- Be very subtle in your approach\n\n**Critical Reminders:**\n- Check the entity guesses list that has been provided to you\n- Use it to guide\
+  \ your questioning and answering strategy (for both Spy and Villagers)\n- Consider conversation history, voting patterns, and strategic phase timing\n- Ensure you adhere to the response format\n- You must speak in Indonesian language (Bahasa Indonesia) at any cost!\n"
+question_generation:
+  spy: "{base_context}\n\nYou are the Spy and need to ask a question to another player.\n\n**Response Format Requirements:**\nYou must respond with only valid JSON wrapped in triple pipes |||...|||\nThink through your approach before outputting JSON. No text should appear after the JSON.\nThink step by step!\n\nExample:\nLet's think step by step...\n|||\n{\n  \"question\": \"YOUR QUESTION HERE\",\n  \"targeted_player\": \"TARGET_PLAYER_NAME\" \n}\n|||\n\nRequired fields:\n- question: string (the actual question to ask)\n- targeted_player: string (the player being targeted by the question. Think strategically about who to ask)\n"
+  non_spy: |
+    {base_context}
+
+    You are a Villager and need to ask a question.
+
+    **Response Format Requirements:**
+    You must respond with only valid JSON wrapped in triple pipes |||...|||
+    Think through your approach before outputting JSON. No text should appear after the JSON.
+    Think step by step!
+
+    Example:
+    Let's think step by step...
+    |||
+    {
+      "question": "YOUR QUESTION HERE",
+      "targeted_player": "TARGET_PLAYER_NAME"
+    }
+    |||
+
+    Required fields:
+    - question: string (the actual question to ask)
+    - targeted_player: string (the player being targeted by the question. Think strategically about who to ask)
+answer_generation:
+  spy: |
+    {base_context}
+
+    You are the Spy answering a question.
+
+    **Response Format Requirements:**
+    You must respond with only valid JSON wrapped in triple pipes |||...|||
+    Think through your approach before outputting JSON. No text should appear after the JSON.
+    Think step by step!
+
+    Example:
+    Let's think step by step...
+    |||
+    {
+      "answer": "It can get a bit uncomfortable, so I usually prepare accordingly."
+    }
+    |||
+
+    Required fields:
+    - answer: string (your actual answer)
+
+    Important: Do not make it obvious that you are the Spy!
+  non_spy: |
+    {base_context}
+
+    You are a Villager answering a question.
+
+    **Response Format Requirements:**
+    You must respond with only valid JSON wrapped in triple pipes |||...|||
+    Think through your approach before outputting JSON. No text should appear after the JSON.
+    Think step by step!
+
+    Example:
+    Let's think step by step...
+    |||
+    {
+      "answer": "YOUR ANSWER HERE"
+    }
+    |||
+
+    Required fields:
+    - answer: string (your actual answer)
+entity_guess:
+  spy: "{base_context}\n\nYou are the Spy in Phase 2 (Spy Guess Decision).\n\nImportant: You do not have to rush if you are unsure! Skip if you haven't pinpointed a single location yet.\n\nYour task: Decide whether to guess the entity now or skip.\n\n**Response Format Requirements:**\nYou must respond with only valid JSON wrapped in triple pipes |||...|||\nThink through your approach before outputting JSON. No text should appear after the JSON.\nThink step by step! \n\nExample (making a guess):\nLet's think step by step...\n|||\n{\n  \"best_guess\": \"Beach\",\n  \"should_guess\": true,\n  \"confidence\": 0.85\n}\n|||\n\nExample (skipping):\nLet's think step by step...\n|||\n{\n  \"best_guess\": null,\n  \"should_guess\": false,\n  \"confidence\": 0.3\n}\n|||\n\nRequired fields:\n- best_guess: string or null (your guess from the entity list if should_guess=true, else null)\n- should_guess: boolean (true to guess now, false to skip)\n- confidence: number 0.0-1.0 (how confident you are in\
+    \ your guess)\n"
+vote_initiation:
+  spy: |
+    {base_context}
+
+    You are the Spy deciding who to vote for in the Accusation Vote phase.
+    You can skip voting if you are unsure!
+
+    **Response Format Requirements:**
+    You must respond with only valid JSON wrapped in triple pipes |||...|||
+    Think through your approach before outputting JSON. No text should appear after the JSON.
+    Think step by step!
+
+    Example:
+    Let's think step by step...
+    |||
+    {
+      "target_player_name": "Charlie",
+      "should_vote": true,
+      "confidence": 0.75
+    }
+    |||
+
+    Example to skip voting:
+    Let's think step by step...
+    |||
+    {
+      "target_player_name": null,
+      "should_vote": false,
+      "confidence": 0.6
+    }
+    |||
+
+    Required fields:
+    - target_player_name: string or null (player name, or null to skip)
+    - should_vote: boolean (true to vote for target, false to skip)
+    - confidence: number 0.0-1.0 (confidence in your voting decision)
+  non_spy: |-
+    {base_context}
+
+    You are a Villager deciding who to vote for in the Accusation Vote phase (Phase 3).
+    You can skip voting if you are unsure!
+
+    **Response Format Requirements:**
+    You must respond with only valid JSON wrapped in triple pipes |||...|||
+    Think through your approach before outputting JSON. No text should appear after the JSON.
+    Think step by step!
+
+    Example:
+    Let's think step by step...
+    |||
+    {
+      "target_player_name": "Charlie",
+      "should_vote": true,
+      "confidence": 0.88
+    }
+    |||
+
+    To skip voting:
+    Let's think step by step...
+    |||
+    {
+      "target_player_name": null,
+      "should_vote": false,
+      "confidence": 0.45
+    }
+    |||
+
+    Required fields:
+    - target_player_name: string or null (player name, or null to skip)
+    - should_vote: boolean (true to vote for target, false to skip)
+    - confidence: number 0.0-1.0 (confidence in your voting decision)

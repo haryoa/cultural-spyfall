@@ -1,0 +1,2 @@
+entities_file: ../backend/config/local_food/zh.yaml
+prompts_file: prompts/zh.yaml

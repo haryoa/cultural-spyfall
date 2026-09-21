@@ -1,0 +1,2 @@
+entities_file: ../backend/config/normal/id.yaml
+prompts_file: prompts/id.yaml

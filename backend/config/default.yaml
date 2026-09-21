@@ -1,0 +1,47 @@
+entities:
+  config_file: normal/en.yaml
+  max_entities_per_game: 30
+game:
+  min_players: 3
+  max_players: 8
+  available_modes:
+  - structured
+  default_mode: structured
+timers:
+  normal:
+    round_robin_question: 900
+    round_robin_answer: 900
+    free_question: 900
+    free_answer: 900
+    spy_guess_decision: 900
+    accusation_vote: 900
+    final_spy_guess: 900
+    final_vote: 900
+    player_answer: 900
+    call_spy_guess_location: 900
+    call_votes: 900
+    vote_time: 900
+    spy_guess_location: 900
+  test:
+    player_question: 2
+    player_answer: 2
+    call_spy_guess_location: 2
+    call_votes: 2
+    vote_time: 2
+    spy_guess_location: 2
+    accusation_vote: 2
+admin:
+  generate_admin_key_file: false
+  admin_key_file_path: /tmp/spyfall_admin_key.txt
+  save_game_history: true
+  game_history_directory: game_history
+api:
+  allow_origins:
+  - '*'
+  allow_credentials: true
+  allow_methods:
+  - '*'
+  allow_headers:
+  - '*'
+  rate_limit_enabled: false
+  max_requests_per_minute: 100

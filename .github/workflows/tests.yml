@@ -1,0 +1,21 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        component: [backend, ai_bot, discord_bot]
+    defaults:
+      run:
+        working-directory: ${{ matrix.component }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pixi
+        run: curl -fsSL https://pixi.sh/install.sh | sh
+      - name: Install dependencies
+        run: ~/.pixi/bin/pixi install --locked
+      - name: Run tests
+        run: ~/.pixi/bin/pixi run --locked test

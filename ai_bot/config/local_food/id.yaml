@@ -1,0 +1,2 @@
+entities_file: ../backend/config/local_food/id.yaml
+prompts_file: prompts/id.yaml

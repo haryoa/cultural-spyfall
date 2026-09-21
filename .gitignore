@@ -1,0 +1,28 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*admin_key*.txt
+*.pem
+*.key
+# Environments and caches
+.venv/
+venv/
+.pixi/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Generated research output
+logs*/
+custom_logs/
+game_history*/
+results/
+*.log
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

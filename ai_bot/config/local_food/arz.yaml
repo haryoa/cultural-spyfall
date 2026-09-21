@@ -1,0 +1,2 @@
+entities_file: ../backend/config/local_food/arz.yaml
+prompts_file: prompts/arz.yaml

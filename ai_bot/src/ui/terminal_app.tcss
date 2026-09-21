@@ -1,0 +1,130 @@
+/* SpyFall AI Bot - Simple & Reliable Layout */
+
+#main-container {
+    layout: vertical;
+    height: 100%;
+}
+
+.row {
+    height: auto;
+    width: 100%;
+    layout: horizontal;
+}
+
+#row-1 {
+    height: 12;
+}
+
+#row-2 {
+    height: 8;
+    background: $primary-darken-2;
+}
+
+#row-3 {
+    height: 1fr;
+    min-height: 12;
+}
+
+#row-4 {
+    height: 11;
+}
+
+.panel-wrapper {
+    width: 1fr;
+    height: 100%;
+    border: solid $accent;
+    padding: 0 1;
+}
+
+.panel-wrapper.full-width {
+    width: 100%;
+}
+
+.panel-title {
+    text-style: bold;
+    color: $accent;
+    height: 1;
+    margin: 0 0 1 0;
+}
+
+.panel-title.highlight {
+    text-style: bold reverse;
+    color: $warning;
+    background: $primary;
+}
+
+.panel-content {
+    height: auto;
+}
+
+#game-status-panel {
+    height: auto;
+}
+
+#game-status-panel Static {
+    margin: 0 0 0 1;
+    height: 1;
+}
+
+#player-list-log {
+    height: 9;
+    border: none;
+    scrollbar-background: $surface;
+    scrollbar-color: $primary;
+}
+
+.command-input-box {
+    margin: 0;
+    border: heavy $success;
+    height: 3;
+}
+
+.command-input-box:focus {
+    border: heavy $warning;
+}
+
+#command-status {
+    color: $text-muted;
+    text-style: italic;
+    height: 1;
+}
+
+#game-log {
+    height: 1fr;
+    border: none;
+    scrollbar-background: $surface;
+    scrollbar-color: $primary;
+}
+
+#help-log {
+    height: 9;
+    border: none;
+    scrollbar-background: $surface;
+    scrollbar-color: $primary;
+}
+
+RichLog {
+    border: none;
+}
+
+Input {
+    border: solid $primary;
+}
+
+Input:focus {
+    border: solid $accent;
+}
+
+/* Autocomplete styles */
+.suggestions {
+    color: $warning;
+    text-style: bold;
+    background: $primary-darken-1;
+    height: 1;
+    margin: 0 1;
+}
+
+.autocomplete-highlight {
+    background: $primary-darken-1;
+    color: $warning;
+}
