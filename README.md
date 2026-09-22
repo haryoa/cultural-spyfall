@@ -143,6 +143,10 @@ stop-autorun
 
 Replace braces with one code; braces are not console syntax. English food/location conditions use English prompts with the existing cultural entity names, separately for each culture.
 
+The selected prompt file requests the dialogue language: `en.yaml` requests English, `id.yaml` Indonesian, `zh.yaml` Simplified Chinese, and `arz.yaml` Egyptian Arabic. Autorun selects this file through the condition's `prompts_file`; interactive games use `PROMPTS_FILE` in `ai_bot/.env`.
+
+Earlier versions of `prompts/en.yaml` mistakenly instructed models to speak Tagalog. The English prompt now requests English. Keep results generated with the old instruction separate from corrected English or Egyptian Arabic experiments; changing the prompt does not change saved dialogue.
+
 For an Indonesian-food experiment, set this in `backend/.env` and restart the backend:
 
 ```dotenv
@@ -373,7 +377,7 @@ autorun config/local_food/id.yaml config/local_food/en/id.yaml
 
 Both use the same Indonesian food names; only the prompt language differs. With unmodified configs this schedules 1,800 games. For a smaller comparison, copy each condition into `config/custom/` and add the same `civilian_model`, `spy_model`, and `assigned_locations` fields to both.
 
-You can likewise copy the campus condition and change `prompts_file` to `prompts/id.yaml`, `prompts/zh.yaml`, or `prompts/arz.yaml`. This changes the instructions' language, not the entity names. To compare translated entity names, create separate translated lists and restart the backend with each corresponding list.
+You can likewise copy the campus condition and change `prompts_file` to `prompts/id.yaml`, `prompts/zh.yaml`, or `prompts/arz.yaml`. This changes the requested dialogue language, not the entity names. The surrounding game instructions may still be written in English. To compare translated entity names, create separate translated lists and restart the backend with each corresponding list.
 
 ### Compare group sizes or fixed versus shuffled seating
 

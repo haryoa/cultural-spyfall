@@ -1142,12 +1142,19 @@ class AIGameManager:
                 logger.error(f"Failed to surrender for {target_id}: {surrender_error}")
 
     def _get_player_id_by_name(self, player_name: str) -> Optional[str]:
-        """Get player ID by their name."""
+        """Resolve an exact current player ID or display name returned by an LLM."""
 
-        if not self.game_state:
+        if not self.game_state or not isinstance(player_name, str):
+            return None
+
+        player_name = player_name.strip()
+        if not player_name:
             return None
 
         players = self.game_state.get("players", [])
+        for player in players:
+            if player.get("player_id") == player_name:
+                return player_name
         for player in players:
             if player.get("name") == player_name:
                 return player.get("player_id")
@@ -1232,6 +1239,7 @@ class AIGameManager:
                         f"Failed to surrender for {questioner_id}: {surrender_error}"
                     )
                 return
+            targeted_player_name = self._get_player_by_id(target_id)["name"]
             await self.backend_client.ask_question(
                 self.game_id, questioner_id, target_id, question
             )

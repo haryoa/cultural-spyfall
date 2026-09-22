@@ -129,6 +129,31 @@ def test_language_prompts_load(language):
     assert manager.get_system_prompt("question_generation", is_spy=True)
 
 
+@pytest.mark.parametrize("path", CONDITIONS, ids=str)
+def test_conditions_render_their_requested_dialogue_language(path):
+    language = "en" if path.parent.name == "en" else path.stem
+    instructions = {
+        "en": "You must speak in casual fancy English at any cost!",
+        "id": "You must speak in Indonesian language (Bahasa Indonesia) at any cost!",
+        "zh": "You must speak in Simplified Chinese language at any cost!",
+        "arz": "You must speak in Egyptian Arabic language at any cost!",
+    }
+    config = load_autorun_configs(str(path))[0]
+    assert Path(config.prompts_file).name == f"{language}.yaml"
+    manager = PromptManager(default_prompts_file=config.prompts_file)
+    for event, roles in manager.default_prompts.items():
+        if not isinstance(roles, dict):
+            continue
+        for role in roles:
+            prompt = manager.get_system_prompt(event, is_spy=role == "spy")
+            assert instructions[language] in prompt
+            assert "tagalog" not in prompt.casefold()
+            for other_language, instruction in instructions.items():
+                if other_language != language:
+                    assert instruction not in prompt
+
+
+
 def test_router_uses_only_research_models_and_resolves_full_aliases():
     router = LLMRouter()
     assert set(router.llm_configs) == MODELS

@@ -18,6 +18,37 @@ from .prompt_manager import PromptManager
 logger = logging.getLogger(__name__)
 
 
+class EmptyCompletionError(RuntimeError):
+    """An API response contains no usable answer text."""
+
+    def __init__(self, response, model: str):
+        choices = getattr(response, "choices", None) or []
+        choice = choices[0] if choices else None
+        message = getattr(choice, "message", None)
+        finish = getattr(choice, "finish_reason", None)
+        native_finish = getattr(choice, "native_finish_reason", None)
+        usage = getattr(response, "usage", None)
+        details = getattr(usage, "completion_tokens_details", None)
+        refused = bool(getattr(message, "refusal", None))
+        self.retryable = (
+            finish in (None, "stop")
+            and native_finish in (None, "STOP", "stop")
+            and not refused
+            and not getattr(message, "tool_calls", None)
+        )
+        diagnostics = {
+            "model": model,
+            "response_id": getattr(response, "id", None),
+            "choices": len(choices),
+            "finish_reason": finish,
+            "native_finish_reason": native_finish,
+            "refusal": refused,
+            "completion_tokens": getattr(usage, "completion_tokens", None),
+            "reasoning_tokens": getattr(details, "reasoning_tokens", None),
+        }
+        super().__init__("No answer text in model response: " + json.dumps(diagnostics))
+
+
 class StructuredResponse:
     """Represents a parsed LLM response with extracted actions."""
 
@@ -276,8 +307,24 @@ class LLMClient:
                         timeout=request_timeout,
                         **extra_params,
                     )
+                    choices = getattr(response, "choices", None) or []
+                    message = getattr(choices[0], "message", None) if choices else None
+                    content = getattr(message, "content", None)
+                    if not isinstance(content, str) or not content.strip():
+                        raise EmptyCompletionError(response, actual_model)
+                    raw_content = content.strip()
                     break
 
+                except EmptyCompletionError as e:
+                    if e.retryable and attempt < max_retries:
+                        delay = base_delay * (2**attempt)
+                        logger.warning(
+                            f"{e}; retrying the same model in {delay}s "
+                            f"(attempt {attempt + 1}/{max_retries + 1})"
+                        )
+                        await asyncio.sleep(delay)
+                        continue
+                    raise
                 except Exception as e:
                     if "429" in str(e) or "Too Many Requests" in str(e):
                         if attempt < max_retries:
@@ -294,8 +341,6 @@ class LLMClient:
                             raise
                     else:
                         raise
-
-            raw_content = response.choices[0].message.content.strip()
 
             reasoning_content = ""
             if hasattr(response.choices[0].message, "reasoning"):
@@ -325,15 +370,9 @@ class LLMClient:
             model_name = llm_config.model if llm_config else actual_model
             logger.error(f"LLM completion error with {model_name}: {e}")
 
-            fallback_model = self.router.get_fallback_llm(model)
-            if fallback_model and fallback_model != model:
-                logger.info(f"Trying fallback model: {fallback_model}")
-                return await self.get_completion(
-                    messages, fallback_model, temperature, max_tokens, routing_context
-                )
-
-            error_msg = f"Me (LLM) cannot respond due to technical error: {str(e)}"
-            return StructuredResponse(error_msg)
+            # Keep the original error for the game/experiment failure handler.
+            # Returning an error as game text or changing models corrupts a trial.
+            raise
 
         finally:
             response_time = time.time() - start_time

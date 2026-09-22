@@ -23,6 +23,17 @@ config/
 
 Each condition references an entity file in `backend/config/` and a prompt file in `ai_bot/prompts/`. No entity lists or per-model matchups are duplicated here. `en`, `id`, `zh`, and `arz` identify the prompt language. For English food/location runs, select a culture inside `en/`; entity names remain in their source language.
 
+The prompt file determines the requested dialogue language:
+
+| Prompt file | Requested dialogue |
+| --- | --- |
+| `prompts/en.yaml` | English |
+| `prompts/id.yaml` | Indonesian (Bahasa Indonesia) |
+| `prompts/zh.yaml` | Simplified Chinese |
+| `prompts/arz.yaml` | Egyptian Arabic |
+
+The surrounding game instructions may be written in English. Entity culture and dialogue language are selected separately: for example, `config/local_food/arz.yaml` requests Egyptian Arabic, while `config/local_food/en/arz.yaml` requests English with the same Egyptian foods.
+
 Set the matching backend `ENTITIES_CONFIG_FILE`, then enter a condition in the AI console:
 
 ```text
